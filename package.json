@@ -1,0 +1,37 @@
+{
+  "name": "devbridge",
+  "version": "0.1.0",
+  "description": "Secure AI-to-IDE Communication and Orchestration Bridge",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "devbridge": "dist/index.js"
+  },
+  "engines": {
+    "node": "^24.0.0 || ^26.0.0"
+  },
+  "scripts": {
+    "build": "tsc && node --input-type=module -e \"import { chmodSync } from 'node:fs'; chmodSync('dist/index.js', 0o755);\"",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "clean": "node --input-type=module -e \"import { rmSync } from 'node:fs'; rmSync('dist', { recursive: true, force: true });\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Suvranil3/DevBridge.git"
+  },
+  "keywords": [],
+  "author": "",
+  "bugs": {
+    "url": "https://github.com/Suvranil3/DevBridge/issues"
+  },
+  "homepage": "https://github.com/Suvranil3/DevBridge#readme",
+  "dependencies": {
+    "@agentclientprotocol/sdk": "^2.16.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "typescript": "^7.1.2"
+  }
+}
